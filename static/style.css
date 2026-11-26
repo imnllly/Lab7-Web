@@ -1,5 +1,11 @@
+:root {
+    --bg: #ECEFF2;
+    --ink: #3F4F60;
+    --ink-dark: #232D38;
+}
+
 body {
-    background-color: #ECEFF2;
+    background-color: var(--bg);
     margin: 8px;
     overflow-x: hidden;
 }
@@ -10,24 +16,134 @@ body {
     font-style: normal;
 }
 
-.flowers {
+a,
+a:visited,
+a:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* цвет и для :visited: иначе после первого клика a:visited{color:inherit} перебивает класс и текст чернеет */
+.link,
+.link:visited {
+    color: var(--ink);
+    font-weight: 700;
+    transition: color .28s ease, text-shadow .28s ease;
+}
+.link:hover, .link:focus-visible {
+    color: var(--ink-dark);
+    text-shadow: 0 0 12px rgba(255, 255, 255, .8);
+}
+
+.topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    padding: 2.8vh 5% 4.4vh 7%;
+    background: linear-gradient(rgba(236, 239, 242, .65) 55%, rgba(236, 239, 242, 0));
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform .45s cubic-bezier(.22, .61, .36, 1), opacity .3s ease, visibility 0s linear .45s;
+}
+.topnav.is-open {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: transform .45s cubic-bezier(.22, .61, .36, 1), opacity .3s ease, visibility 0s;
+}
+.topnav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(18px, 2.7vw, 46px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.topnav__link,
+.topnav__link:visited {
+    font-family: "Hind", sans-serif;
+    font-weight: 600;
+    font-size: clamp(18px, 1.06vw, 25px);
+    color: var(--ink);
+    padding: .35em .15em;
+    transition: color .28s ease;
+}
+.topnav__link:hover,
+.topnav__link:focus-visible,
+.topnav__link[aria-current="page"] {
+    color: var(--ink-dark);
+}
+.topnav__link[aria-current="page"] {
+    border-bottom: 1px solid rgba(35, 45, 56, .35);
+}
+
+@media (hover: none) {
+    .topnav {
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.flowers,
+.handwriting {
     position: absolute;
+    pointer-events: none;
+    height: auto;
+    max-height: 100vh;      
+}
+
+body[data-page="home"] .flowers {
     top: 0;
     left: 25%;
     width: 75%;
     max-width: 100vw;
+    aspect-ratio: 850 / 452;     
+}
+body[data-page="home"] .handwriting {
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100vw;
+    aspect-ratio: 1024 / 509;    
 }
 
-.handwriting {
-    position: absolute;
+body[data-page="choreography"] .flowers {
+    bottom: 0;
+    left: 0;
+    width: 90%;
+    max-width: 1024px;
+    aspect-ratio: 710 / 409;     
+}
+body[data-page="choreography"] .handwriting {
+    bottom: 16vh;               
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(98%, 1840px);
+    max-height: 100vh;
+    aspect-ratio: 1020 / 359;     
+}
+
+body[data-page="thumbnails"] .flowers {
     top: 0;
-    left: -5px;
-    width: calc(100% + 5px);
-    max-width: 100vw;
+    right: 0;
+    width: 58%;
+    max-width: 860px;
+    aspect-ratio: 857 / 512;      
+}
+body[data-page="thumbnails"] .handwriting {
+    top: 3%;
+    left: 20%;
+    width: 90%;
+    max-width: 1150px;
+    aspect-ratio: 841 / 276;     
 }
 
 .projects {
-    color: #3F4F60;
+    color: var(--ink);
     font-size: clamp(30px, 1.63vw, 31px);
     margin: 50vh 0 0 7%;
     position: relative;
@@ -35,7 +151,7 @@ body {
 }
 
 .caption {
-    color: #3F4F60;
+    color: var(--ink);
     font-size: clamp(17px, 1.32vw, 25px);
     margin: 1.4vh 5% 0 7%;
     width: 47%;
@@ -45,12 +161,120 @@ body {
     font-weight: 400;
     position: relative;
     z-index: 1;
-    text-shadow: 0 0 12px #ECEFF2, 0 0 24px #ECEFF2, 0 0 38px rgba(236, 239, 242, .9);
+    text-shadow: 0 0 12px var(--bg), 0 0 24px var(--bg), 0 0 38px rgba(236, 239, 242, .9);
+}
+body[data-page="thumbnails"] .caption {
+    margin-top: 15vh;
+}
+.caption--center {
+    width: min(84%, 1060px);
+    margin: 66vh auto 0;
+    text-align: center;
 }
 
-/* ─── узкие окна (телефон): 47% ширины слишком мало, там текст на всю ширину ─── */
+.btn,
+.btn:visited {
+    display: inline-block;
+    margin: 2.2vh 0 0 7%;
+    padding: .5em 1.15em;
+    border-radius: 4px;
+    background: rgba(63, 79, 96, .13);
+    color: var(--ink);
+    font-family: "Hind", sans-serif;
+    font-weight: 600;
+    font-size: clamp(14px, .86vw, 17px);
+    letter-spacing: .07em;
+    position: relative;
+    z-index: 1;
+    transition: background-color .28s ease, color .28s ease;
+}
+.btn:hover, .btn:focus-visible {
+    background: rgba(63, 79, 96, .9);
+    color: #F5F7F9;
+}
+
+.carousel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 7.5vh;
+    z-index: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;             
+    -ms-overflow-style: none;          
+    cursor: grab;
+} 
+.carousel.is-moving {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.carousel::-webkit-scrollbar { display: none }      
+
+.carousel:focus-visible {
+    outline: 2px solid rgba(63, 79, 96, .35);
+    outline-offset: -2px;
+}
+.carousel.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.carousel__track {
+    display: flex;
+    gap: clamp(14px, 1.6vw, 26px);
+    width: max-content;
+}
+
+.carousel__group {
+    display: flex;
+    flex: 0 0 auto;
+    gap: clamp(14px, 1.6vw, 26px);
+}
+
+.cover {
+    flex: 0 0 auto;
+    height: clamp(320px, 35vh, 420px);
+    aspect-ratio: 1280 / 720;         
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--ink);
+    box-shadow: 0 14px 34px rgba(63, 79, 96, .18);
+}
+.cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;          
+    transition: transform .55s cubic-bezier(.22, .61, .36, 1);
+}
+.cover:hover img, .cover:focus-visible img {
+    transform: scale(1.045);
+}
+.carousel.is-dragging .cover img {      
+    transform: none;
+}
+
 @media (max-width: 700px) {
     .caption { width: auto; margin-right: 7%; line-height: 1.5 }
     .projects { margin-top: 14vh }
-    .flowers { left: 32%; width: 68% }
+    .caption--center { width: auto; margin: 46vh 7% 0 }
+    body[data-page="home"] .flowers,
+    body[data-page="choreography"] .flowers,
+    body[data-page="thumbnails"] .flowers { left: 32%; width: 68% }
+    body[data-page="choreography"] .handwriting { bottom: 58vh; width: 88%; max-height: 40vh }
+    body[data-page="thumbnails"] .handwriting { top: 26%; left: 20%; width: 100% }
+    .cover { height: clamp(110px, 22vh, 180px) }
+}
+
+@media (max-height: 680px) {
+    .projects { margin-top: 32vh }
+    .caption--center { margin-top: 44vh }
+    body[data-page="choreography"] .caption--center { margin-top: 46vh }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cover img { transition: none }
 }
