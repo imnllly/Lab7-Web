@@ -278,3 +278,8 @@ body[data-page="thumbnails"] .caption {
 @media (prefers-reduced-motion: reduce) {
     .cover img { transition: none }
 }
+
+.image-heading {
+    margin: 0;
+    padding: 0;
+}

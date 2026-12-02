@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /static/
+
+Sitemap: https://knvportfolio.publicvm.com/sitemap.xml
