@@ -23,7 +23,6 @@ a:active {
     text-decoration: none;
 }
 
-/* цвет и для :visited: иначе после первого клика a:visited{color:inherit} перебивает класс и текст чернеет */
 .link,
 .link:visited {
     color: var(--ink);
