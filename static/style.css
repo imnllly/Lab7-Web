@@ -282,3 +282,158 @@ body[data-page="thumbnails"] .caption {
     margin: 0;
     padding: 0;
 }
+
+/* First screen: retain the original artwork and typography. */
+.hero {
+    position: relative;
+    display: flow-root;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-bottom: 4rem;
+    overflow: hidden;
+}
+body[data-page="thumbnails"] .hero .carousel {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: clamp(3rem, 10vh, 8rem);
+}
+.page-content { position: relative; color: var(--ink); }
+
+/* Two topics share one composition and one decorative flower. */
+.text-panel {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 47% 6% 47%;
+    align-items: center;
+    min-height: 90vh;
+    min-height: 90svh;
+    padding: clamp(3.5rem, 8vh, 7rem) 7%;
+    border-top: 1px solid rgba(63, 79, 96, .18);
+    overflow: hidden;
+}
+.text-panel-copy {
+    position: relative;
+    z-index: 1;
+    grid-column: 3;
+    min-width: 0;
+}
+.text-panel:nth-child(even) .text-panel-copy { grid-column: 1; }
+.text-panel::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    top: 8%;
+    width: 46%;
+    height: 84%;
+    background: url("choreo_flowers.png") left center / contain no-repeat;
+    /* Feather the image perimeter to avoid visible rectangular edges. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    pointer-events: none;
+}
+.text-panel:nth-child(even)::before {
+    left: auto;
+    right: 0;
+    background-image: url("thumbn_flowers.png");
+    background-position: right center;
+}
+.text-panel:nth-child(3n)::before { background-image: url("homep_flowers.png"); }
+.text-section { margin: 0; scroll-margin-top: 6rem; }
+.text-section + .text-section { margin-top: clamp(2.5rem, 5vh, 4rem); }
+.text-section h2 {
+    margin: 0 0 1.4vh;
+    color: var(--ink);
+    font-family: "Hind", sans-serif;
+    font-size: clamp(30px, 1.63vw, 31px);
+    font-weight: 700;
+    font-style: normal;
+    line-height: normal;
+    overflow-wrap: break-word;
+}
+.text-section p {
+    margin: 0 0 1.4vh;
+    color: var(--ink);
+    font-family: "Roboto", sans-serif;
+    font-size: clamp(17px, 1.32vw, 25px);
+    font-weight: 400;
+    line-height: 1.38;
+    text-shadow: 0 0 12px var(--bg), 0 0 24px var(--bg),
+                 0 0 38px rgba(236, 239, 242, .9);
+}
+.text-section .eyebrow {
+    font-family: "Hind", sans-serif;
+    font-weight: 600;
+}
+.text-section a:not(.content-button) {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+    transition: color .28s ease, text-shadow .28s ease;
+}
+.text-section a:not(.content-button):hover {
+    color: var(--ink-dark);
+    text-shadow: 0 0 12px rgba(255, 255, 255, .8);
+}
+.text-section a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.closing-contact {
+    padding: clamp(3rem, 6vh, 5rem) 7%;
+    border-top: 1px solid rgba(63, 79, 96, .18);
+}
+.closing-contact .text-section { max-width: 70ch; }
+.content-button,
+.content-button:visited {
+    display: inline-block;
+    margin-top: 1vh;
+    padding: .5em 1.15em;
+    border-radius: 4px;
+    background: rgba(63, 79, 96, .13);
+    color: var(--ink);
+    font-family: "Hind", sans-serif;
+    font-weight: 600;
+    font-size: clamp(14px, .86vw, 17px);
+    letter-spacing: .07em;
+    transition: background-color .28s ease, color .28s ease;
+}
+.content-button:hover,
+.content-button:focus-visible { background: rgba(63, 79, 96, .9); color: #F5F7F9; }
+@media (max-width: 700px) {
+    .hero { padding-bottom: 3rem; }
+    .text-panel {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        padding: 3.5rem 7%;
+    }
+    .text-panel .text-panel-copy,
+    .text-panel:nth-child(even) .text-panel-copy { grid-column: 1; }
+    .text-panel::before,
+    .text-panel:nth-child(even)::before {
+        top: auto;
+        bottom: 0;
+        width: 85%;
+        height: 65%;
+        opacity: .3;
+    }
+    body[data-page="thumbnails"] .hero .handwriting {
+        position: relative;
+        display: block;
+        top: auto;
+        left: auto;
+        width: 100%;
+        max-height: none;
+        margin-top: 5rem;
+    }
+    body[data-page="thumbnails"] .hero .caption { margin-top: 1.5rem; }
+    body[data-page="thumbnails"] .hero .carousel { margin-top: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .content-button,
+    .text-section a { transition: none; }
+}
